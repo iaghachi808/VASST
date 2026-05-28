@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    VASST owl mark.
+
+    Reference: the accessibility-app owl logo (Seeing-AI school).
+    Composition:
+      - Outer ring  → consistent badge frame, brand recognition
+      - "M"-shaped brow stroke → owl forehead feathers / brow ridge
+      - Two filled green discs → owl eyes
+      - Small dark triangle → beak
+
+    Drawn on a 100×100 viewport. Scalable; renders crisply at any density.
+    No raster fallback needed.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="100"
+    android:viewportHeight="100">
+
+    <!-- Outer green ring -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#2ECC71"
+        android:strokeWidth="6"
+        android:pathData="M50,8 a42,42 0 1,0 0.001,0 z" />
+
+    <!-- "M" brow: a single sweeping stroke with two arches over the eyes -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#0F1419"
+        android:strokeWidth="6"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M 18,40 C 22,22 38,22 42,40 C 45,50 55,50 58,40 C 62,22 78,22 82,40" />
+
+    <!-- Left eye -->
+    <path
+        android:fillColor="#2ECC71"
+        android:pathData="M35,58 m-7,0 a7,7 0 1,0 14,0 a7,7 0 1,0 -14,0 z" />
+
+    <!-- Right eye -->
+    <path
+        android:fillColor="#2ECC71"
+        android:pathData="M65,58 m-7,0 a7,7 0 1,0 14,0 a7,7 0 1,0 -14,0 z" />
+
+    <!-- Beak (small dark triangle between/below the eyes) -->
+    <path
+        android:fillColor="#0F1419"
+        android:pathData="M 50,62 L 45,72 L 55,72 Z" />
+</vector>

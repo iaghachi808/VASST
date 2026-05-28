@@ -1,0 +1,29 @@
+VASST — Vision Assistance for the Visually Impaired
+Copyright 2026 Aghachi Ikechukwu David
+
+Portions of this software derive from the Google ML Kit Samples for Android
+(https://github.com/googlesamples/mlkit), Copyright 2020 Google LLC, licensed
+under the Apache License, Version 2.0. The relevant scaffolding files —
+primarily the CameraX preview integration, the VisionProcessorBase abstraction,
+the GraphicOverlay rendering, and the ML Kit text-recognition / object-detection
+client setup — retain their original Google copyright headers per the Apache 2.0
+attribution clause.
+
+The following VASST-specific work is original to this project and © 2026
+Aghachi Ikechukwu David:
+
+  * The blind-first interaction model — gesture system, hardware-button
+    long-press semantics, voice command vocabulary, haptic feedback patterns,
+    text-to-speech announcement phrasing.
+  * The VASST relevance filter (semantic priority table, spatial weighting,
+    redundancy stabilizer, decision logger) in
+    app/src/main/java/com/google/mlkit/vision/demo/kotlin/objectdetector2/.
+  * The 19-class custom classifier (vasst_classifier.ptl) and the Colab
+    training notebooks in ml/.
+  * The Naira currency recogniser (CurrencyDetectorProcessor) and its
+    OCR-based voting algorithm.
+  * The visual branding: VASST owl mark, colour palette, layout, splash.
+  * The activity entry flow (VasstSplashActivity → VasstMainActivity) and
+    its supporting VoiceCommandManager.
+
+This software is licensed under the Apache License, Version 2.0 (see LICENSE).

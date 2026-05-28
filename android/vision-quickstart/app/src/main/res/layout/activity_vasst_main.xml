@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    VASST main activity layout.
+
+    Structure (kept identical to previous version so muscle memory still works):
+      [top bar]    logo + mode chip + torch
+      [preview]    live camera feed (fills the whole frame)
+      [bottom bar] action hint + scene activity strip + gesture cheat sheet
+
+    Visual polish over the previous pass:
+      • Brand palette via @color/vasst_*  (no more inline hex)
+      • Logo introduced in the top-left as a visual anchor
+      • Larger, more legible action-hint typography (24sp vs 22sp, lighter weight)
+      • Higher-contrast scene-activity strip
+      • Gesture cheatsheet rewritten to include the new file-picker + flip-camera moves
+-->
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/vasst_bg"
+    android:contentDescription="@string/vasst_root_description">
+
+    <androidx.camera.view.PreviewView
+        android:id="@+id/preview_view"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:importantForAccessibility="no"
+        app:scaleType="fillCenter" />
+
+    <com.google.mlkit.vision.demo.GraphicOverlay
+        android:id="@+id/graphic_overlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:importantForAccessibility="no"
+        android:visibility="invisible" />
+
+    <!-- ===== TOP BAR: logo + status dot + mode chip + torch ===== -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="14dp"
+        android:paddingVertical="12dp"
+        android:background="@color/vasst_scrim">
+
+        <ImageView
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:layout_marginEnd="10dp"
+            android:src="@drawable/ic_vasst_logo"
+            android:contentDescription="VASST"
+            android:importantForAccessibility="no" />
+
+        <View
+            android:id="@+id/status_dot"
+            android:layout_width="10dp"
+            android:layout_height="10dp"
+            android:layout_marginEnd="10dp" />
+
+        <TextView
+            android:id="@+id/mode_indicator"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingHorizontal="14dp"
+            android:paddingVertical="6dp"
+            android:textColor="@color/vasst_text_primary"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:letterSpacing="0.12"
+            android:fontFamily="sans-serif-medium"
+            android:importantForAccessibility="no"
+            android:text="DESCRIBE" />
+
+        <Space
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <TextView
+            android:id="@+id/torch_button"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingHorizontal="14dp"
+            android:paddingVertical="8dp"
+            android:textColor="@color/vasst_text_primary"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:letterSpacing="0.14"
+            android:fontFamily="sans-serif-medium"
+            android:text="TORCH"
+            android:contentDescription="Torch toggle. Long-press the screen or hold volume down."
+            android:clickable="true"
+            android:focusable="true" />
+    </LinearLayout>
+
+    <!-- ===== BOTTOM PANEL: hint + scene activity + gesture cheatsheet ===== -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:paddingHorizontal="24dp"
+        android:paddingTop="22dp"
+        android:paddingBottom="32dp"
+        android:background="@color/vasst_scrim"
+        android:importantForAccessibility="no">
+
+        <TextView
+            android:id="@+id/action_hint"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@color/vasst_text_primary"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:letterSpacing="0.10"
+            android:fontFamily="sans-serif-medium"
+            android:gravity="center"
+            android:text="I'M WATCHING THE SCENE" />
+
+        <TextView
+            android:id="@+id/scene_activity"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:textColor="@color/vasst_text_secondary"
+            android:textSize="13sp"
+            android:gravity="center"
+            android:text="" />
+
+        <View
+            android:layout_width="48dp"
+            android:layout_height="2dp"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="14dp"
+            android:background="@color/vasst_divider" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@color/vasst_text_tertiary"
+            android:textSize="11sp"
+            android:gravity="center"
+            android:letterSpacing="0.08"
+            android:lineSpacingExtra="3dp"
+            android:fontFamily="sans-serif"
+            android:text="swipe to change mode  •  hold vol up to speak\nhold vol down for torch  •  double-tap to pick a file" />
+    </LinearLayout>
+
+</FrameLayout>

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    VASST splash. Single moment to introduce the brand:
+    owl logo, wordmark, tagline. Centered, generous whitespace,
+    dark surface so the green pops without being shouty.
+-->
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/vasst_bg">
+
+    <ImageView
+        android:id="@+id/vasst_logo"
+        android:layout_width="140dp"
+        android:layout_height="140dp"
+        android:layout_marginBottom="32dp"
+        android:contentDescription="VASST logo"
+        android:src="@drawable/ic_vasst_logo"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/vasst_title"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintVertical_chainStyle="packed" />
+
+    <TextView
+        android:id="@+id/vasst_title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="VASST"
+        android:textColor="@color/vasst_text_primary"
+        android:textSize="48sp"
+        android:textStyle="bold"
+        android:letterSpacing="0.16"
+        android:fontFamily="sans-serif-medium"
+        app:layout_constraintTop_toBottomOf="@id/vasst_logo"
+        app:layout_constraintBottom_toTopOf="@id/vasst_tagline"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <TextView
+        android:id="@+id/vasst_tagline"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Vision Assistance"
+        android:textColor="@color/vasst_text_secondary"
+        android:textSize="13sp"
+        android:layout_marginTop="6dp"
+        android:letterSpacing="0.24"
+        android:fontFamily="sans-serif"
+        app:layout_constraintTop_toBottomOf="@id/vasst_title"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

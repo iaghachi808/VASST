@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">VASST</string>
+
+    <!-- Spoken when a screen-reader (TalkBack) lands on the root preview view.
+         Doubles as the audio cheat-sheet for first-time users. -->
+    <string name="vasst_root_description">VASST vision assistance. Single tap to scan. Double tap in read mode to pick an image from your files. Swipe left or right to change modes. Short-press volume to change modes. Hold volume up to speak a command. Hold volume down to toggle the torch.</string>
+
+    <!-- UI labels. -->
+    <string name="vasst_status_listening">Listening…</string>
+    <string name="vasst_torch_label">TORCH</string>
+    <string name="vasst_torch_on_label">TORCH ON</string>
+
+    <!-- "(%1$d) %2$s" — places a 1-based announcement counter in front of the
+         scene-activity text strip so sighted demo viewers can see at a glance
+         how many distinct announcements have fired. -->
+    <string name="vasst_scene_activity_format">(%1$d) %2$s</string>
+</resources>

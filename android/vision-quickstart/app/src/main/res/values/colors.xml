@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ===========================================================
+         VASST brand palette.
+         Reference: Seeing-AI / Lookout school of accessibility apps.
+         Green is the recognition signal; dark surfaces dominate so the
+         live camera preview keeps visual priority; white-ish text gives
+         high contrast without the AMOLED-burn of pure #FFFFFF.
+         =========================================================== -->
+
+    <!-- Brand greens -->
+    <color name="vasst_green">#2ECC71</color>
+    <color name="vasst_green_dark">#27AE60</color>
+    <color name="vasst_green_dim">#1E8449</color>
+
+    <!-- Surfaces (chrome backgrounds) -->
+    <color name="vasst_bg">#0F1419</color>
+    <color name="vasst_surface">#1B232E</color>
+    <color name="vasst_surface_elevated">#2A3340</color>
+    <color name="vasst_scrim">#CC0F1419</color>
+
+    <!-- Text + lines -->
+    <color name="vasst_text_primary">#F5F7FA</color>
+    <color name="vasst_text_secondary">#A8B0BD</color>
+    <color name="vasst_text_tertiary">#6E7787</color>
+    <color name="vasst_divider">#33A8B0BD</color>
+
+    <!-- Mode accents (also referenced from Mode.tintColor in Kotlin — keep
+         these in sync with the hex values in VasstMainActivity.Mode). -->
+    <color name="vasst_describe">#4FA8FF</color>
+    <color name="vasst_read">#2ECC71</color>
+    <color name="vasst_currency">#F5B82E</color>
+
+    <!-- Functional -->
+    <color name="vasst_error">#E74C3C</color>
+    <color name="vasst_warn">#F5B82E</color>
+</resources>

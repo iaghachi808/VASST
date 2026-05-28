@@ -1,0 +1,50 @@
+# VASST — Android project ignores
+
+# IDE / OS
+.DS_Store
+*.idea/
+.idea/
+*.iml
+.project
+.settings/
+.classpath
+.vscode/
+
+# Gradle
+.gradle/
+build/
+local.properties
+gradle/wrapper/gradle-wrapper.jar.bak
+!gradle/wrapper/gradle-wrapper.jar
+
+# Android / Kotlin output
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+captures/
+
+# Logs
+*.log
+
+# Keystore
+*.jks
+*.keystore
+
+# Decision logs produced by the relevance filter at runtime
+vasst_decisions.jsonl
+
+# Python / Colab training scratch
+ml/__pycache__/
+ml/*.pyc
+ml/checkpoints/
+ml/runs/
+ml/data/
+
+# Evaluation data — keep tooling under ml/eval/ tracked, but the per-condition
+# log files pulled from the device + generated charts stay local. The thesis
+# table is what gets committed, not the raw timestamps.
+**/ml/eval/data/
+**/ml/eval/*.png
+**/ml/eval/*.csv
